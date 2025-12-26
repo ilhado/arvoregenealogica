@@ -1,0 +1,88 @@
+o<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genealogia Dinâmica</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.23.0/cytoscape.min.js"></script>
+    <script src="https://unpkg.com/dagre@0.7.4/dist/dagre.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="sidebar">
+            <h2>Genealogia</h2>
+            
+            <div class="card">
+                <h3>1. Nova Pessoa</h3>
+                <input type="text" id="pName" placeholder="Nome Completo">
+                
+                <div id="dynamicFieldsArea">
+                    </div>
+                <button class="btn-small" onclick="addFieldInput()">+ Adicionar Campo Variável</button>
+                
+                <hr>
+                <button onclick="addPerson()">Salvar Pessoa</button>
+            </div>
+
+            <div class="card">
+                <h3>2. Novo Casamento</h3>
+                <label>Cônjuge 1:</label>
+                <select id="spouse1"></select>
+                <label>Cônjuge 2:</label>
+                <select id="spouse2"></select>
+                <button onclick="addMarriage()">Casar</button>
+                <small>A cor da linha muda conforme a ordem.</small>
+            </div>
+
+            <div class="card">
+                <h3>3. Adicionar Filho</h3>
+                <label>Selecione o Casamento (Pais):</label>
+                <select id="marriageSelect"></select>
+                
+                <label>Selecione o Filho(a):</label>
+                <select id="childSelect"></select>
+                
+                <button onclick="addChild()">Vincular Filho</button>
+            </div>
+
+            <div class="card delete-card">
+                <h3>4. Gerenciar</h3>
+                <button class="btn-danger" onclick="deleteSelected()">Apagar Selecionado</button>
+            </div>
+			<div class="card">
+                <h3>5. Salvar / Carregar (JSON)</h3>
+                <label for="jsonFile" style="margin-top: 10px;">Carregar Arquivo JSON:</label>
+                <input type="file" id="jsonFile" accept=".json">
+                <button onclick="loadJsonFile()">Importar Organograma</button>
+                <hr>
+                <button onclick="saveJson()">Salvar Organograma (JSON)</button>
+            </div>
+
+            <div class="card delete-card">
+                <h3>6. Gerenciar & Exportar</h3>
+                <button class="btn-danger" onclick="deleteSelected()">Apagar Selecionado</button>
+                <hr>
+                <button onclick="exportChart('png')">Exportar PNG</button>
+                <button onclick="exportChart('pdf')">Exportar PDF</button>
+            </div>
+
+            <div class="legend">
+                <h4>Legenda de Uniões</h4>
+                <div class="leg-item"><span class="box-leg c1"></span> 1º Casamento</div>
+                <div class="leg-item"><span class="box-leg c2"></span> 2º Casamento</div>
+                <div class="leg-item"><span class="box-leg c3"></span> 3º+ Casamento</div>
+            </div>
+        </div>
+
+        <div class="graph-area">
+            <div id="cy"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
